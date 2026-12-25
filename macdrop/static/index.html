@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MacDrop — Mac to iPad Files</title>
+  <meta name="description" content="Browse, preview, download, and upload files directly between your Mac mini and iPad across any network.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-page="browser">
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="header-left">
+        <button id="brand-home" class="brand" type="button" title="Go to root folder">
+          <img class="brand-mark" src="/favicon.svg" alt="">
+          <span>MacDrop</span>
+        </button>
+        <span id="conn-chip" class="status-chip">
+          <span class="status-dot"></span>
+          <span id="conn-chip-text">Connected</span>
+        </span>
+      </div>
+
+      <div class="header-right">
+        <button id="btn-refresh" class="btn btn-ghost btn-icon" type="button" title="Refresh folder" aria-label="Refresh folder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+        <button id="btn-theme" class="btn btn-ghost btn-icon" type="button" title="Switch light or dark theme" aria-label="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+        </button>
+        <button id="btn-logout" class="btn btn-sm btn-ghost hidden" type="button">Lock</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar" aria-label="Folder navigation and actions">
+      <nav id="breadcrumbs" class="breadcrumbs" aria-label="Breadcrumb"></nav>
+
+      <div class="toolbar-actions">
+        <button id="btn-zip-folder" class="btn" type="button" title="Download current folder as a ZIP archive">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="hide-xs">Download ZIP</span>
+        </button>
+        <button id="btn-new-folder" class="btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+          <span class="hide-xs">New Folder</span>
+        </button>
+        <button id="btn-upload" class="btn btn-primary" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Send to Mac</span>
+        </button>
+        <input id="file-picker" type="file" multiple class="hidden">
+      </div>
+    </section>
+
+    <section class="controls-bar" aria-label="Search and display controls">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="search-input" class="search-input" type="search" placeholder="Search files and folders…" aria-label="Search files and folders">
+        <button id="search-clear" class="search-clear hidden" type="button" aria-label="Clear search">&times;</button>
+      </div>
+
+      <div class="controls-right">
+        <select id="sort-select" class="select" aria-label="Sort files">
+          <option value="name:asc">Name (A–Z)</option>
+          <option value="name:desc">Name (Z–A)</option>
+          <option value="date:desc">Newest first</option>
+          <option value="date:asc">Oldest first</option>
+          <option value="size:desc">Largest first</option>
+          <option value="size:asc">Smallest first</option>
+        </select>
+
+        <div class="segmented" role="group" aria-label="Layout view">
+          <button id="view-list" class="seg-btn active" type="button" title="List view" aria-label="List view">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+          </button>
+          <button id="view-grid" class="seg-btn" type="button" title="Grid view" aria-label="Grid view">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="summary-line">
+      <h1 id="folder-heading" style="margin:0;font-size:13.5px;font-weight:560;color:var(--text-secondary);">Shared Files</h1>
+      <span id="summary-stats" class="tabular"></span>
+    </div>
+
+    <div id="list-container" class="panel">
+      <div class="file-table-head">
+        <div class="check-cell">
+          <input id="select-all" class="checkbox" type="checkbox" aria-label="Select all items">
+        </div>
+        <div>Name</div>
+        <div>Size</div>
+        <div>Modified</div>
+        <div style="text-align:right;">Actions</div>
+      </div>
+      <div id="file-rows"></div>
+    </div>
+
+    <div id="grid-container" class="file-grid hidden"></div>
+
+    <div id="empty-state" class="panel empty-state hidden">
+      <div class="empty-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <h2 id="empty-title">This folder is empty</h2>
+      <p id="empty-desc">Drop files into the shared folder on your Mac mini, or tap Send to Mac to upload from your iPad.</p>
+    </div>
+  </main>
+
+  <div id="drop-overlay" class="drop-overlay hidden">
+    <span>Drop files to send to your Mac mini</span>
+  </div>
+
+  <div id="selection-bar" class="selection-bar hidden" role="toolbar" aria-label="Selected files actions">
+    <span id="selection-count" class="selection-count tabular">0 selected</span>
+    <button id="btn-download-selected" class="btn btn-primary btn-sm" type="button">Download ZIP</button>
+    <button id="btn-clear-selection" class="btn btn-ghost btn-sm" type="button">Clear</button>
+  </div>
+
+  <div id="upload-tray" class="upload-tray hidden" aria-live="polite">
+    <div class="upload-tray-head">
+      <span id="upload-tray-title">Uploading…</span>
+      <button id="btn-close-tray" class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="Close upload panel">&times;</button>
+    </div>
+    <div id="upload-items"></div>
+  </div>
+
+  <div id="preview-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="preview-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="preview-title" class="modal-title">Preview</h2>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <a id="preview-download" class="btn btn-primary btn-sm" href="#" download>Save to iPad</a>
+          <button id="preview-close" class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="Close preview">&times;</button>
+        </div>
+      </div>
+      <div id="preview-body" class="modal-body"></div>
+      <div class="modal-foot">
+        <span id="preview-meta" class="muted tabular" style="font-size:13px;"></span>
+        <div style="display:flex;gap:6px;">
+          <button id="preview-prev" class="btn btn-sm" type="button">Previous</button>
+          <button id="preview-next" class="btn btn-sm" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mkdir-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="mkdir-title">
+    <div class="modal-card compact">
+      <div class="modal-head">
+        <h2 id="mkdir-title" class="modal-title">New Folder</h2>
+        <button id="mkdir-close" class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="mkdir-form">
+        <div class="modal-body text-align-left" style="min-height:auto;">
+          <label for="mkdir-input" class="muted" style="font-size:13px;margin-bottom:6px;">Folder name</label>
+          <input id="mkdir-input" class="text-input" type="text" placeholder="Project Files" maxlength="120" required>
+        </div>
+        <div class="modal-foot" style="justify-content:flex-end;">
+          <button id="mkdir-cancel" class="btn btn-sm" type="button">Cancel</button>
+          <button class="btn btn-primary btn-sm" type="submit">Create</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

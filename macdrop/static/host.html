@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MacDrop — Mac mini Pairing Console</title>
+  <meta name="description" content="Scan the QR code with your iPad to connect across any network.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="header-left">
+        <span class="brand" style="cursor:default;">
+          <img class="brand-mark" src="/favicon.svg" alt="">
+          <span>MacDrop Host Console</span>
+        </span>
+        <span id="host-status-chip" class="status-chip">
+          <span class="status-dot"></span>
+          <span id="host-status-text">Starting…</span>
+        </span>
+      </div>
+
+      <div class="header-right">
+        <a class="btn btn-sm" href="/" target="_blank" rel="noopener">Open File View</a>
+        <button id="btn-host-theme" class="btn btn-ghost btn-icon" type="button" title="Toggle theme" aria-label="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="host-grid">
+      <section class="host-card" style="text-align:center;">
+        <h1>Scan on your iPad</h1>
+        <p id="host-subtitle" class="muted" style="margin:6px 0 0;font-size:14px;">
+          Point your iPad camera at this code to open the Mac mini folder from any Wi-Fi or cellular network.
+        </p>
+
+        <div id="qr-stage" class="qr-stage" aria-label="Pairing QR code">
+          <span class="muted" style="font-size:13px;">Preparing tunnel…</span>
+        </div>
+
+        <div class="kv-box" style="text-align:left;">
+          <div class="kv-meta">
+            <div class="kv-label">Connection Link</div>
+            <div id="host-url" class="kv-value mono">Waiting for tunnel…</div>
+          </div>
+          <button id="btn-copy-url" class="btn btn-sm" type="button">Copy</button>
+        </div>
+
+        <div id="pin-box" class="kv-box" style="text-align:left;">
+          <div class="kv-meta">
+            <div class="kv-label">Backup Passcode</div>
+            <div id="host-pin" class="kv-value pin">••••••</div>
+          </div>
+          <button id="btn-copy-pin" class="btn btn-sm" type="button">Copy</button>
+        </div>
+
+        <div id="host-warning" class="host-note hidden" style="text-align:left;"></div>
+
+        <div class="host-actions" style="justify-content:center;">
+          <button id="btn-copy-pair" class="btn btn-primary btn-sm" type="button">Copy Instant Login Link</button>
+          <button id="btn-regen" class="btn btn-sm" type="button">Rotate Passcode</button>
+          <button id="btn-stop" class="btn btn-danger btn-sm" type="button">Stop Server</button>
+        </div>
+      </section>
+
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <section class="host-card">
+          <h2>Server &amp; Network Status</h2>
+          <div class="info-list">
+            <div class="info-row">
+              <span class="info-key">Shared folder</span>
+              <span id="info-dir" class="info-val mono" style="font-size:12.5px;">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Total in folder</span>
+              <span id="info-summary" class="info-val tabular">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Tunnel mode</span>
+              <span id="info-tunnel" class="info-val">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Network guard</span>
+              <span id="info-guard" class="info-val">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Active Wi-Fi / IP</span>
+              <span id="info-net" class="info-val mono">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Signed-in devices</span>
+              <span id="info-sessions" class="info-val tabular">0</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Permissions</span>
+              <span id="info-mode" class="info-val">—</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="host-card">
+          <h2>Recent Transfers</h2>
+          <div id="activity-list" class="activity-list">
+            <p class="muted" style="font-size:13.5px;margin:4px 0;">No transfers yet. Downloads and uploads will appear here live.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="/static/host.js" defer></script>
+</body>
+</html>

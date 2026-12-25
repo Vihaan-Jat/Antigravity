@@ -1,0 +1,19 @@
+{
+  "shared_dir": "~/MacDrop",
+  "port": 8420,
+  "tunnel_mode": "auto",
+  "require_auth": true,
+  "read_only": false,
+  "allow_delete": false,
+  "show_hidden": false,
+  "max_upload_mb": 2048,
+  "max_zip_mb": 1024,
+  "allowed_ssids": [],
+  "allowed_subnets": [],
+  "allowed_gateways": [],
+  "interface": null,
+  "wait_for_network": false,
+  "network_check_interval": 15,
+  "open_host": true,
+  "session_ttl_hours": 24
+}
